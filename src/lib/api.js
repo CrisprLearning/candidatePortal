@@ -43,11 +43,25 @@ export function nextPathFromSearch(search = window.location.search) {
 
 const isAuthCall = (url = '') => url.includes('/user/authenticate.php') || url.includes('/user/login.php');
 
+// The token check shared by every user/*.php script answers HTTP 200 with
+// { status: "failed", error } when the token is missing, malformed or older
+// than its 6 days, so a dead session has to be read from the body.
+const TOKEN_ERRORS = ['Access Token missing', 'Invalid Authorization format', 'Invalid Token', 'Expired Token'];
+const isTokenFailure = (body) => Boolean(body) && typeof body === 'object' && body.status === 'failed' && TOKEN_ERRORS.includes(body.error);
+
 // A few scripts answer with text/plain; parse it so callers always get JSON.
 api.interceptors.response.use(
   (response) => {
     if (typeof response.data === 'string') {
       try { response.data = JSON.parse(response.data); } catch { /* leave as-is */ }
+    }
+    if (isTokenFailure(response.data) && !isAuthCall(response.config?.url)) {
+      handleUnauthorized();
+      // Rejected as a 401, so callers treat it like any other lost session.
+      const error = new Error(response.data.error);
+      error.config = response.config;
+      error.response = { ...response, status: 401 };
+      return Promise.reject(error);
     }
     return response;
   },
