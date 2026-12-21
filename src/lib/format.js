@@ -42,6 +42,18 @@ export function maskMobile(countryCode, mobile) {
   return `${countryCode} ${digits.join('')}`;
 }
 
+// "+91 9876543210". The profile's own country code wins; when the API does not
+// send one, fall back to the code picked at login, then India.
+export function formatRegisteredMobile(profile = {}) {
+  const mobile = profile.registeredMobile;
+  if (!mobile) return '';
+  const raw = profile.registeredMobileCountryCode
+    || window.localStorage.getItem('selectedCountryCode')
+    || '91';
+  const code = String(raw).replace(/\D/g, '') || '91';
+  return `+${code} ${mobile}`;
+}
+
 export function plural(n, word) {
   return `${n} ${word}${Number(n) === 1 ? '' : 's'}`;
 }

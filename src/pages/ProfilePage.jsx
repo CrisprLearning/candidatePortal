@@ -11,6 +11,7 @@ import OrderDetailsDrawer, { TXN_STATUS, rupees } from '../components/OrderDetai
 import { getSearchParam, replaceSearchParam, setSearchParam } from '../lib/browser';
 import { getCourseBundleProgress, getTestSeriesProgress, getTransaction, getTransactions, removeIdPhoto, updateProfile as saveProfileApi, uploadIdPhoto, uploadProfilePhoto } from '../lib/candidateApi';
 import { PLACES, buildProfilePayload, isOfflineStudent } from '../lib/profile';
+import { formatRegisteredMobile } from '../lib/format';
 
 const STUDENT_PHOTO_WIDTH = 826;
 const STUDENT_PHOTO_HEIGHT = 1062;
@@ -421,7 +422,7 @@ export default function ProfilePage() {
                 <div className="cp-about-section">
                   <h4><Icon.Mail width={16} height={16} />Communication Details</h4>
                   <dl className="cp-dl">
-                    <div><dt>Registered Number</dt><dd>{p.registeredMobile} <Icon.CheckCircle width={14} height={14} className="cp-verified" /></dd></div>
+                    <div><dt>Registered Number</dt><dd>{formatRegisteredMobile(p)} <Icon.CheckCircle width={14} height={14} className="cp-verified" /></dd></div>
                     <div><dt>Phone</dt><dd>{p.communicationMobile}</dd></div>
                     <div><dt>Email</dt><dd>{p.email}</dd></div>
                   </dl>
@@ -551,7 +552,7 @@ export default function ProfilePage() {
                 <form onSubmit={(e) => { e.preventDefault(); saveProfile(); }}>
                   <div className="cp-form-grid">
                     <label className="cp-field"><span>Name</span><input type="text" className="cp-input" placeholder="Full Name" {...field('name')} /></label>
-                    <label className="cp-field"><span>Registered Mobile</span><input type="text" className="cp-input" value={p.registeredMobile || ''} disabled readOnly /></label>
+                    <label className="cp-field"><span>Registered Mobile</span><input type="text" className="cp-input" value={formatRegisteredMobile(p)} disabled readOnly /></label>
                     <label className="cp-field">
                       <span>Place</span>
                       {select('place', (
