@@ -108,27 +108,38 @@ export function SubjectStrengthDonut({ sections }) {
   if (totalCorrect === 0 || allZero) {
     return <p className="cp-empty" style={{ textAlign: 'center', padding: '80px 0' }}>You have not scored in any of the Subjects.</p>;
   }
-  const renderLabel = ({ cx, cy, midAngle, outerRadius, name, value }) => {
-    const RADIAN = Math.PI / 180;
-    const r = outerRadius + 12;
-    const x = cx + r * Math.cos(-midAngle * RADIAN);
-    const y = cy + r * Math.sin(-midAngle * RADIAN);
-    return (
-      <text x={x} y={y} textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="central" fontSize={11} fontWeight={600} fill="#64748b">
-        {name} {Math.round(value)}%
-      </text>
-    );
-  };
+  // Labels live in a legend below the ring, not around it: slices of 0% or a
+  // few percent sit at the same angle and their callouts pile on top of each other.
+  const slices = data.filter((d) => d.value > 0);
+  const top = data.reduce((best, d) => (d.value > best.value ? d : best), data[0]);
   return (
-    <div className="cp-chart" style={{ height: 250 }}>
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart margin={{ top: 8, right: 24, bottom: 8, left: 24 }}>
-          <Pie data={data} dataKey="value" nameKey="name" innerRadius="38%" outerRadius="60%" paddingAngle={1} label={renderLabel} labelLine={false} isAnimationActive={false}>
-            {data.map((d) => <Cell key={d.name} fill={d.color} stroke="#fff" />)}
-          </Pie>
-          <Tooltip {...tooltipStyle} formatter={(value, name) => [`${Math.round(value)}%`, name]} />
-        </PieChart>
-      </ResponsiveContainer>
+    <div className="cp-donut">
+      <div className="cp-chart cp-donut-ring" style={{ height: 180 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart margin={{ top: 4, right: 4, bottom: 4, left: 4 }}>
+            <Pie data={slices} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="96%" paddingAngle={slices.length > 1 ? 1 : 0} minAngle={slices.length > 1 ? 4 : 0} label={false} labelLine={false} isAnimationActive={false}>
+              {slices.map((d) => <Cell key={d.name} fill={d.color} stroke="#fff" strokeWidth={slices.length > 1 ? 1 : 0} />)}
+            </Pie>
+            <Tooltip {...tooltipStyle} formatter={(value, name) => [`${Math.round(value)}%`, name]} />
+          </PieChart>
+        </ResponsiveContainer>
+        {/* Name the strongest subject only when one clearly leads. */}
+        {data.filter((d) => d.value === top.value).length === 1 && (
+          <div className="cp-donut-center">
+            <strong>{Math.round(top.value)}%</strong>
+            <span>{top.name}</span>
+          </div>
+        )}
+      </div>
+      <ul className="cp-donut-legend">
+        {data.map((d) => (
+          <li key={d.name} className={d.value > 0 ? '' : 'is-zero'}>
+            <i style={{ background: d.color }} />
+            <span>{d.name}</span>
+            <b>{Math.round(d.value)}%</b>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
