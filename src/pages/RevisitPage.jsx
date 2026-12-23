@@ -3,6 +3,7 @@ import Layout from '../components/Layout';
 import { Icon } from '../components/Icons';
 import { Card, Pill } from '../components/ui';
 import { AnswerReview } from '../components/QuestionModal';
+import ZoomableImage from '../components/ZoomableImage';
 import { getRevisitSolution, getWeeklyExamReport, weeklyRevisitQuestionUrl, weeklyRevisitSolutionUrl } from '../lib/candidateApi';
 import { getSearchParam, replaceSearchParam } from '../lib/browser';
 
@@ -192,7 +193,7 @@ export default function RevisitPage({ variant = 'exam' }) {
             <Card className="cp-q-card">
               <div className="cp-q-card-head"><h2>Solution</h2></div>
               <div className="cp-q-scroll" style={{ maxHeight: 560 }}>
-                {details.solutionURL && <img src={details.solutionURL} alt="Solution" />}
+                {details.solutionURL && <ZoomableImage src={details.solutionURL} alt="Solution" />}
                 {!details.solutionURL && details.solutionPath && details.solutionPath !== '' && (
                   <iframe src={details.solutionPath} title="Solution" />
                 )}

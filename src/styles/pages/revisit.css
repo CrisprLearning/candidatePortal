@@ -24,3 +24,32 @@
 .cp-q-scroll img { width: 100%; height: auto; }
 .cp-q-scroll .cp-empty { padding: 50px 15px; text-align: center; }
 .cp-q-scroll iframe { width: 100%; height: 360px; border: none; display: block; }
+
+/* Zoomable solution image: translucent zoom button, near full-screen viewer. */
+.cp-zoomable { position: relative; }
+.cp-zoomable > img { display: block; cursor: zoom-in; }
+.cp-zoom-btn {
+  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: none; border-radius: 10px;
+  display: grid; place-items: center; cursor: zoom-in; color: #fff; background: rgba(15, 23, 42, 0.45);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: background .15s;
+}
+.cp-zoom-btn:hover, .cp-zoom-btn:focus-visible { background: rgba(15, 23, 42, 0.7); }
+.cp-zoom-backdrop {
+  position: fixed; inset: 0; z-index: 1200; background: rgba(0, 40, 50, 0.75);
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  animation: cp-fade .15s ease-out;
+}
+.cp-zoom-panel {
+  position: relative; width: 100%; max-width: 1200px; max-height: 100%; display: flex; background: #fff;
+  border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  animation: cp-rise .18s cubic-bezier(.22, 1, .36, 1);
+}
+.cp-zoom-scroll { flex: 1; min-width: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+.cp-zoom-scroll img { display: block; width: 100%; height: auto; }
+.cp-zoom-close {
+  position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; border: none; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.cp-zoom-close:hover, .cp-zoom-close:focus-visible { background: rgba(15, 23, 42, 0.8); }
