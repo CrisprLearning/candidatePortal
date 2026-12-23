@@ -29,15 +29,15 @@ function readHandoff() {
   return { courseCode, examCode, requested: false, done: false };
 }
 
-// Status icon on each mock-test tile: locked / available / attempted.
 // Every exam tile shows the same artwork; the photo the API sends is not used.
 const TILE_IMAGE = '/default-images/test-series-default.jpg';
 
+// Status badge on each mock-test tile: a padlock on locked tests, a tick on
+// attempted ones. Unlocked tests that are simply waiting to be taken get no badge.
 function courseIconClass(course) {
   if (course.locked) return 'lockedIcon';
   if (course.previousAttemptId) return '';
-  if (!course.previousAttemptId && course.availableForAttempt) return 'availableIcon';
-  return '';
+  return null;
 }
 
 /**
@@ -255,7 +255,7 @@ export default function TestSeriesPage() {
                   {course.lastScore ? (
                     <div className="courseContentSummary"><span>Scored <b>{pct(course.lastScore)}</b> on {course.lastAttempted}</span></div>
                   ) : null}
-                  <div className={`courseContentIcon ${courseIconClass(course)}`} />
+                  {courseIconClass(course) !== null && <div className={`courseContentIcon ${courseIconClass(course)}`} />}
                   <img src={TILE_IMAGE} alt="" />
                   <div className="courseContentTileContent">
                     {!course.locked && course.premium && <div className="premiumContentIcon" title="Premium Content"><Icon.Crown width={13} height={13} /></div>}

@@ -34,7 +34,6 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); transition: transform .2s;
 }
 .courseContentIcon.lockedIcon { background-image: url("/icons/course-locked.png"); }
-.courseContentIcon.availableIcon { background-image: url("/icons/course-unlocked.png"); }
 .courseContentTile:hover .courseContentIcon { transform: scale(1.08); }
 .premiumContentIcon {
   position: absolute; top: 16px; right: 16px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
